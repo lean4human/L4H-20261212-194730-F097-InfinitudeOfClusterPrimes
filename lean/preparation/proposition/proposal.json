@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Call a prime $p$ a cluster prime",
+      "id": "prime-bound",
+      "lean_fragment": "{p : ℕ | Nat.Prime p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every positive even integer $n\\le p-3$",
+      "id": "positive-even-range",
+      "lean_fragment": "∀ n : ℕ, 0 < n → Even n → (n : ℤ) ≤ (p : ℤ) - 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for primes $q_1,q_2$ with $q_1\\le p$ and $q_2\\le p$",
+      "id": "two-bounded-primes",
+      "lean_fragment": "∃ q₁ q₂ : ℕ, Nat.Prime q₁ ∧ Nat.Prime q₂ ∧\n        q₁ ≤ p ∧ q₂ ≤ p ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be written as $n=q_1-q_2$",
+      "id": "integer-difference",
+      "lean_fragment": "(n : ℤ) = (q₁ : ℤ) - (q₂ : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many cluster primes?",
+      "id": "infinitely-many",
+      "lean_fragment": "} : Set ℕ).Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bc7f053f03c7e5dd8ff3d4999943def0e1e4d114",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the full coverage condition and asks whether the set of qualifying primes is infinite. A proof would give qualifying primes above every threshold. A disproof would show that beyond some threshold each prime misses a required even difference.",
+      "credit": "Paul Erdős posed the infinitude question and credited J. L. Selfridge and Richard Blecksmith for computations. Blecksmith, Erdős and Selfridge proved a counting upper bound in 1999. Christian Elsholtz improved it in 2003.",
+      "motivation": "Near the top of the required range, a large even difference must pair a prime near the upper bound with a small prime. Requiring all these differences at once constrains how primes cluster near the upper bound.",
+      "statement": "Call a prime $p$ a cluster prime if every positive even integer $n\\le p-3$ can be written as $n=q_1-q_2$ for primes $q_1,q_2$ with $q_1\\le p$ and $q_2\\le p$. Are there infinitely many cluster primes?",
+      "title": "Are There Infinitely Many Cluster Primes?"
+    },
+    "zh": {
+      "contribution": "Lean 陈述表达了完整的覆盖条件，并询问满足条件的素数是否有无穷多个。肯定解答将证明任意阈值之上都有满足条件的素数。否定解答将证明超过某个阈值后，每个素数都遗漏至少一个所要求的偶数差。",
+      "credit": "保罗·埃尔德什提出无穷性问题，并将相关计算归功于 J. L. 塞尔弗里奇和理查德·布莱克史密斯。布莱克史密斯、埃尔德什和塞尔弗里奇于一九九九年证明了计数上界，克里斯蒂安·埃尔斯霍尔茨于二〇〇三年改进了该上界。",
+      "motivation": "要表示接近上限的偶数差，需要用一个靠近上界的素数减去一个较小的素数。同时覆盖这些偶数差，对上界附近的素数分布形成约束。",
+      "statement": "设 $p$ 为素数。如果每个满足 $n\\le p-3$ 的正偶数 $n$ 都可以写成 $n=q_1-q_2$，其中 $q_1,q_2$ 为素数且 $q_1\\le p$、$q_2\\le p$，就称 $p$ 为簇素数。簇素数是否有无穷多个？",
+      "title": "簇素数是否有无穷多个？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194730-F097-InfinitudeOfClusterPrimes",
+  "review_scope": {
+    "boundary_cases": "The coverage condition is vacuous for 2 and 3. For an odd prime at least 5 the upper endpoint is a positive even integer and must be covered. Both witness inequalities allow equality with p.",
+    "correspondence": {
+      "conclusion": "The set of primes having the full coverage property is infinite.",
+      "correspondence": "The set comprehension uses a conjunction for primality and coverage, a universal natural-number quantifier for the required differences, and two existential prime witnesses with an equality in the integers. Its Set.Infinite conclusion gives the source's infinitude assertion.",
+      "definitions": "A candidate prime is good or a cluster prime when every positive even integer through p minus 3 is a difference of two primes at most p.",
+      "hypotheses": "The bound p and both witnesses are prime. The quantified difference is positive and even and its upper bound is inclusive. Both witness bounds are inclusive.",
+      "reviewer": "site-review-5zuIeZsrMUI-hzDzoQQoSUiBUG0O3gQIdOwM2qr8To0",
+      "scope": "The review covers the complete infinitude question and the bibliographic scope of the counting results. All 18 formula occurrences in the two frozen statements and assumption sections rendered with the supplied KaTeX bundle and matched the saved bilingual text.",
+      "source_statement": "Paul Erdős asks whether there are infinitely many good primes in Some of my Favourite Problems in Number Theory, Combinatorics, and Geometry, Resenhas 2(2), 1995, section I, item 12, printed page 172."
+    },
+    "dependencies": "The target uses Mathlib definitions for primality, parity, natural and integer arithmetic, and set infinitude. The fixed Formal Conjectures file corroborates the statement and has a placeholder for the infinitude assertion. The cited counting results serve as mathematical context.",
+    "domains": "The bound and witnesses are natural numbers restricted to primes. Positive even integers correspond exactly to natural numbers satisfying positivity and Even, with the cutoff and difference evaluated in the integers.",
+    "nonvacuity": "At p equal to 5, the only required difference is 2 and the pair 5 and 3 realizes it. At p equal to 97, the required difference 88 has no representation by primes within the bound.",
+    "preparer": "site-publication-bc7f053f03c7e5dd8ff3d4999943def0e1e4d114",
+    "reviewer": "site-review-5zuIeZsrMUI-hzDzoQQoSUiBUG0O3gQIdOwM2qr8To0",
+    "source_sha256": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f",
+    "target_digest": "acdcb208506a1f08ea9b89b48355103ad13e9d4ae7e1778d0dc909f7d8bd9ceb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some of my Favourite Problems in Number Theory, Combinatorics, and Geometry, section I, item 12, printed p. 172. Erdős Problems no. 17.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the infinitude question and credited J. L. Selfridge and Richard Blecksmith with computational tables. Richard Blecksmith, Paul Erdős and J. L. Selfridge proved a counting upper bound in 1999. Christian Elsholtz improved the counting upper bound in 2003. The infinitude question remains open.",
+    "revision": "bc7f053f03c7e5dd8ff3d4999943def0e1e4d114",
+    "sha256": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f"
+  },
+  "source_digest": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f",
+  "sources": {
+    "README.md": {
+      "sha256": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n({p : ℕ | Nat.Prime p ∧\n    ∀ n : ℕ, 0 < n → Even n → (n : ℤ) ≤ (p : ℤ) - 3 →\n      ∃ q₁ q₂ : ℕ, Nat.Prime q₁ ∧ Nat.Prime q₂ ∧\n        q₁ ≤ p ∧ q₂ ≤ p ∧ (n : ℤ) = (q₁ : ℤ) - (q₂ : ℤ)} : Set ℕ).Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "acdcb208506a1f08ea9b89b48355103ad13e9d4ae7e1778d0dc909f7d8bd9ceb"
+  },
+  "target_id": "proposition"
+}
