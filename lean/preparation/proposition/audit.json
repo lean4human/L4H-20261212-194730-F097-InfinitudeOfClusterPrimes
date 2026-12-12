@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The primes 2 and 3 satisfy coverage over an empty range, while 0 and 1 fail primality.",
+      "clause": "prime-bound",
+      "conclusion": "Every member of the set is a prime that meets the coverage condition.",
+      "definitions": "Nat.Prime p expresses primality of the proposed upper bound p.",
+      "dependencies": "This clause uses the Mathlib predicate Nat.Prime on natural numbers.",
+      "hypotheses": "The conjunction requires primality of p independently of the condition on even differences.",
+      "nonvacuity": "The prime 5 qualifies and has the required positive difference 2, realized by 5 minus 3.",
+      "quantifiers": "The set comprehension admits each natural number p exactly when it is prime and has the required difference coverage.",
+      "scope_and_credit": "Erdős called such a prime good in item 12 on page 172. Elsholtz uses the name cluster prime for the odd-prime convention, which differs from the frozen definition only at 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p equal to 2 or 3 the upper bound is negative one or zero, respectively. For every odd prime p at least 5, the endpoint p minus 3 is itself a required positive even integer.",
+      "clause": "positive-even-range",
+      "conclusion": "The existential representation is required for each positive even integer from 2 through p minus 3, including the upper endpoint whenever it is positive and even.",
+      "definitions": "The predicate Even n expresses divisibility by two, and the integer cast preserves the value of a natural number n.",
+      "dependencies": "This clause uses natural-number parity and the canonical cast into the integers for the inclusive comparison.",
+      "hypotheses": "The antecedents require strict positivity, evenness, and an inclusive upper bound at p minus 3 in the integers.",
+      "nonvacuity": "For p equal to 7 the required even integers are exactly 2 and 4.",
+      "quantifiers": "For each candidate p, the target requires a representation for every natural number n satisfying all three antecedents.",
+      "scope_and_credit": "Erdős writes every even number 2r up to p minus 3, and Elsholtz explicitly says positive. For any prime p, allowing zero wherever it lies in the interval would add only the automatic witness obtained by taking both primes equal to p.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A witness may equal p. At p equal to 5 the required difference 2 uses q1 equal to 5 and q2 equal to 3.",
+      "clause": "two-bounded-primes",
+      "conclusion": "The two primality constraints and the two inclusive upper bounds hold jointly for the same pair.",
+      "definitions": "Each witness is a natural number and must satisfy its own instance of Nat.Prime.",
+      "dependencies": "This clause uses natural-number primality and order, whose interpretation agrees with the order on the corresponding positive integers.",
+      "hypotheses": "The pair is chosen once the positive, even and bounded conditions on n hold.",
+      "nonvacuity": "At p equal to 7, the pair 5 and 3 represents the difference 2, and the pair 7 and 3 represents the difference 4.",
+      "quantifiers": "The two existential witnesses lie within the universal quantifier on n, so the pair may depend on both p and n.",
+      "scope_and_credit": "The original question on page 172 states both upper bounds explicitly. Elsholtz writes the smaller prime first in the ordered chain, and the frozen positive difference forces that same order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since n is positive, equal witnesses give zero and reversed witnesses give a negative integer. Both outcomes fail the equality.",
+      "clause": "integer-difference",
+      "conclusion": "The difference of the upper witness and the lower witness equals n, so q1 is strictly greater than q2.",
+      "definitions": "The casts make the operation on the right signed subtraction in the integers.",
+      "dependencies": "This clause uses exact integer subtraction after embedding the natural numbers into the integers.",
+      "hypotheses": "The equality is combined with positive n and the prime and bound conditions on q1 and q2.",
+      "nonvacuity": "For p equal to 97, the required difference 88 would force q2 to be at most 9. The prime choices 2, 3, 5 and 7 give q1 equal to 90, 91, 93 and 95, respectively, all of which are composite.",
+      "quantifiers": "For each required n, the equality is imposed on the same prime witnesses that satisfy both upper bounds.",
+      "scope_and_credit": "The ordered difference is the operation stated by Erdős and is also specified in the definitions and assumptions in both frozen languages.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Removing the possible exceptional member 2 leaves infinitude equivalent to the version restricted to odd primes.",
+      "clause": "infinitely-many",
+      "conclusion": "The proposition asserts infinitely many qualifying primes, and its negation says that a threshold exists above which every prime lacks at least one required even difference.",
+      "definitions": "Set.Infinite applies to the whole set comprehension of primes with the required coverage.",
+      "dependencies": "The formulation uses Mathlib set infinitude and the finiteness of bounded subsets of the natural numbers.",
+      "hypotheses": "Membership imposes both primality and all the difference requirements. The outer proposition has no additional hypotheses.",
+      "nonvacuity": "The member 5 and the failed membership of 97 illustrate that having one witness prime or one failed prime leaves the global infinitude question open.",
+      "quantifiers": "Infinitude of a set of natural numbers is equivalent to the existence of a qualifying prime above every natural-number threshold.",
+      "scope_and_credit": "Erdős asked for infinitude in item 12. The counting upper bounds of Blecksmith, Erdős and Selfridge and of Elsholtz concern the number of qualifying primes below a cutoff and leave the infinitude question open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "265d2374a313f2f4d48c7b91c15f31b432fe7055b16447c86a7e85fb38cb082e",
+  "repository": "lean4human/L4H-20261212-194730-F097-InfinitudeOfClusterPrimes",
+  "reviewer_operation": "site-review-5zuIeZsrMUI-hzDzoQQoSUiBUG0O3gQIdOwM2qr8To0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Erdős writes on printed page 172 of his 1995 article, section I, item 12, “Call a prime p good if every even number 2r ≤ p − 3 can be written in the form q₁ − q₂ where q₁ ≤ p, q₂ ≤ p are primes. Are there infinitely many good primes?” Both frozen languages preserve the entire coverage condition and the infinitude question. The positive range is explicit on page 281 of Elsholtz’s 2003 article. For any prime p for which zero falls under the original upper bound, the pair p and p represents zero, so adding that case cannot alter membership. Elsholtz’s convention excludes 2, and deleting this one prime preserves infinitude. The fixed Formal Conjectures statement has the same infinitude scope, with a zero case that is automatic and a placeholder in the proof body. The E17 catalogue records the question as open with a status date of 31 August 2025. Elsholtz’s introduction records the earlier counting theorem and states the improved upper bound, while section 3 describes a further improvement to the constant. These upper bounds permit both finite and infinite sets of qualifying primes. The saved references credit the counting results as background and document the original question independently of those results.",
+  "source_digest": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f",
+  "target_id": "proposition"
+}
