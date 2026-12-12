@@ -31,8 +31,8 @@
         "locator": "Some of my Favourite Problems in Number Theory, Combinatorics, and Geometry, section I, item 12, printed p. 172. Erdős Problems no. 17.",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the infinitude question and credited J. L. Selfridge and Richard Blecksmith with computational tables. Richard Blecksmith, Paul Erdős and J. L. Selfridge proved a counting upper bound in 1999. Christian Elsholtz improved the counting upper bound in 2003. The infinitude question remains open.",
-        "revision": "ff84ebe35e3bc3a527021b976e2858f15398c04d",
-        "sha256": "ed923c2c0f83eaf897ffebb3b4f576ddaff1810d212da7049223b0515067b149"
+        "revision": "bc7f053f03c7e5dd8ff3d4999943def0e1e4d114",
+        "sha256": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f"
       },
       "state": "preparing",
       "target_digest": "acdcb208506a1f08ea9b89b48355103ad13e9d4ae7e1778d0dc909f7d8bd9ceb"
