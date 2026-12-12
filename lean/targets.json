@@ -24,6 +24,30 @@
           "value": "肯定解答将证明存在任意大的素数上界，使所要求的正偶数同时由界内素数之差覆盖。否定解答将证明存在一个阈值，其上的每个素数上界都遗漏至少一个所要求的差。"
         }
       },
+      "review": {
+        "boundary_cases": "The coverage condition is vacuous for 2 and 3. For an odd prime at least 5 the upper endpoint is a positive even integer and must be covered. Both witness inequalities allow equality with p.",
+        "correspondence": {
+          "conclusion": "The set of primes having the full coverage property is infinite.",
+          "correspondence": "The set comprehension uses a conjunction for primality and coverage, a universal natural-number quantifier for the required differences, and two existential prime witnesses with an equality in the integers. Its Set.Infinite conclusion gives the source's infinitude assertion.",
+          "definitions": "A candidate prime is good or a cluster prime when every positive even integer through p minus 3 is a difference of two primes at most p.",
+          "hypotheses": "The bound p and both witnesses are prime. The quantified difference is positive and even and its upper bound is inclusive. Both witness bounds are inclusive.",
+          "reviewer": "site-review-5zuIeZsrMUI-hzDzoQQoSUiBUG0O3gQIdOwM2qr8To0",
+          "scope": "The review covers the complete infinitude question and the bibliographic scope of the counting results. All 18 formula occurrences in the two frozen statements and assumption sections rendered with the supplied KaTeX bundle and matched the saved bilingual text.",
+          "source_statement": "Paul Erdős asks whether there are infinitely many good primes in Some of my Favourite Problems in Number Theory, Combinatorics, and Geometry, Resenhas 2(2), 1995, section I, item 12, printed page 172."
+        },
+        "dependencies": "The target uses Mathlib definitions for primality, parity, natural and integer arithmetic, and set infinitude. The fixed Formal Conjectures file corroborates the statement and has a placeholder for the infinitude assertion. The cited counting results serve as mathematical context.",
+        "domains": "The bound and witnesses are natural numbers restricted to primes. Positive even integers correspond exactly to natural numbers satisfying positivity and Even, with the cutoff and difference evaluated in the integers.",
+        "evidence": {
+          "audit_sha256": "0e2f33993c2a444e415c26aff15af222eaf0ae08975cd2773a2aab48ef7ba03d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "265d2374a313f2f4d48c7b91c15f31b432fe7055b16447c86a7e85fb38cb082e"
+        },
+        "nonvacuity": "At p equal to 5, the only required difference is 2 and the pair 5 and 3 realizes it. At p equal to 97, the required difference 88 has no representation by primes within the bound.",
+        "preparer": "site-publication-bc7f053f03c7e5dd8ff3d4999943def0e1e4d114",
+        "reviewer": "site-review-5zuIeZsrMUI-hzDzoQQoSUiBUG0O3gQIdOwM2qr8To0",
+        "source_sha256": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f",
+        "target_digest": "acdcb208506a1f08ea9b89b48355103ad13e9d4ae7e1778d0dc909f7d8bd9ceb"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "bc7f053f03c7e5dd8ff3d4999943def0e1e4d114",
         "sha256": "6a73f0085f565b21f790e742f72acdd6eb380f5310f04df4f84486f9944c842f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "acdcb208506a1f08ea9b89b48355103ad13e9d4ae7e1778d0dc909f7d8bd9ceb"
     }
   }
