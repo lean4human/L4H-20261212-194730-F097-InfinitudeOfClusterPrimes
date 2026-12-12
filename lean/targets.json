@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-194730-F097-InfinitudeOfClusterPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Call a prime $p$ a cluster prime if every positive even integer $n\\le p-3$ can be written as $n=q_1-q_2$ for primes $q_1,q_2$ with $q_1\\le p$ and $q_2\\le p$. Are there infinitely many cluster primes?",
+          "title": "Are There Infinitely Many Cluster Primes?",
+          "value": "A proof would establish simultaneous coverage of all required even differences for arbitrarily large prime bounds. A disproof would give a threshold beyond which every prime bound misses a required difference."
+        },
+        "zh": {
+          "statement": "设 $p$ 为素数。如果每个满足 $n\\le p-3$ 的正偶数 $n$ 都可以写成 $n=q_1-q_2$，其中 $q_1,q_2$ 为素数且 $q_1\\le p$、$q_2\\le p$，就称 $p$ 为簇素数。簇素数是否有无穷多个？",
+          "title": "簇素数是否有无穷多个？",
+          "value": "肯定解答将证明存在任意大的素数上界，使所要求的正偶数同时由界内素数之差覆盖。否定解答将证明存在一个阈值，其上的每个素数上界都遗漏至少一个所要求的差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some of my Favourite Problems in Number Theory, Combinatorics, and Geometry, section I, item 12, printed p. 172. Erdős Problems no. 17.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the infinitude question and credited J. L. Selfridge and Richard Blecksmith with computational tables. Richard Blecksmith, Paul Erdős and J. L. Selfridge proved a counting upper bound in 1999. Christian Elsholtz improved the counting upper bound in 2003. The infinitude question remains open.",
+        "revision": "ff84ebe35e3bc3a527021b976e2858f15398c04d",
+        "sha256": "ed923c2c0f83eaf897ffebb3b4f576ddaff1810d212da7049223b0515067b149"
+      },
+      "state": "preparing",
+      "target_digest": "acdcb208506a1f08ea9b89b48355103ad13e9d4ae7e1778d0dc909f7d8bd9ceb"
+    }
+  }
 }
